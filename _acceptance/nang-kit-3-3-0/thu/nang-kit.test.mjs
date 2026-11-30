@@ -224,10 +224,17 @@ describe("AC-5", () => {
 	});
 
 	test("AC-5 «lưới chế độ PR chỉ báo hồ sơ của vòng»: của vòng xanh, hồ sơ khác đỏ", () => {
-		assert.deepEqual(xetLuoiPr(`VIOLATION [${SLUG}]: verdict=REJECT\nOK [a]\n`).loi, []);
-		assert.equal(xetLuoiPr(`VIOLATION [${SLUG}]: x\n`).cuaVong, 1);
-		assert.deepEqual(xetLuoiPr("VIOLATION [nang-kit-3-1-1]: stale\n").loi, ["lưới PR báo hồ sơ khác vòng: nang-kit-3-1-1"]);
-		assert.deepEqual(xetLuoiPr("VIOLATION [PR]: code ngoài hồ sơ\n").loi, ["lưới PR báo hồ sơ khác vòng: PR"]);
+		assert.deepEqual(xetLuoiPr(`VIOLATION [${SLUG}]: verdict=REJECT\nOK [a]\n${du}\n`).loi, []);
+		assert.equal(xetLuoiPr(`VIOLATION [${SLUG}]: x\n${du}\n`).cuaVong, 1);
+		assert.deepEqual(xetLuoiPr(`VIOLATION [nang-kit-3-1-1]: stale\n${du}\n`).loi, ["lưới PR báo hồ sơ khác vòng: nang-kit-3-1-1"]);
+		assert.deepEqual(xetLuoiPr(`VIOLATION [PR]: code ngoài hồ sơ\n${du}\n`).loi, ["lưới PR báo hồ sơ khác vòng: PR"]);
+	});
+
+	test("AC-5 «lưới chế độ PR phải chạy xong và đủ luật»: đầu ra rỗng, thiếu dòng sổ luật, luật tắt, lưới bị ngắt đều đỏ", () => {
+		assert.deepEqual(xetLuoiPr("").loi, ["lưới PR không chạy đủ luật"]);
+		assert.deepEqual(xetLuoiPr(`VIOLATION [${SLUG}]: x\nOK [a]\n`).loi, ["lưới PR không chạy đủ luật"]);
+		assert.deepEqual(xetLuoiPr("rules ran=8 declared-off=1 expected=9\n").loi, ["lưới PR không chạy đủ luật"]);
+		assert.deepEqual(xetLuoiPr(`${du}\n`, SLUG, { xong: false, ly_do: "tín hiệu SIGKILL" }).loi, ["lưới PR không chạy xong: tín hiệu SIGKILL"]);
 	});
 });
 

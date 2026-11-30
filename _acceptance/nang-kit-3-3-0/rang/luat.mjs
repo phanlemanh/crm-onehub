@@ -140,8 +140,11 @@ export function soDoiChung({ nenCu, nenMoi, dau }) {
 	return { loi, ok: a.length, okDau: okDau.size, vongCuaVong: vio(dau.van).length - ngoai.length };
 }
 
-export function xetLuoiPr(van, slug = SLUG) {
+export function xetLuoiPr(van, slug = SLUG, chay = { xong: true }) {
 	const vio = van.split("\n").filter((d) => d.startsWith("VIOLATION"));
 	const khac = [...new Set(vio.map((d) => /^VIOLATION \[([^\]]+)\]/.exec(d)?.[1] ?? "?").filter((s) => s !== slug))];
-	return { loi: khac.map((s) => `lưới PR báo hồ sơ khác vòng: ${s}`), cuaVong: vio.length - vio.filter((d) => !d.startsWith(`VIOLATION [${slug}]`)).length };
+	const loi = khac.map((s) => `lưới PR báo hồ sơ khác vòng: ${s}`);
+	if (!chay.xong) loi.push(`lưới PR không chạy xong: ${chay.ly_do ?? "không rõ"}`);
+	if (!/rules ran=(\d+) declared-off=0 expected=\1/.test(van)) loi.push("lưới PR không chạy đủ luật");
+	return { loi, cuaVong: vio.length - vio.filter((d) => !d.startsWith(`VIOLATION [${slug}]`)).length };
 }

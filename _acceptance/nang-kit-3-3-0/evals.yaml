@@ -61,7 +61,7 @@ evals:
     criterion: AC-5
     executor: script
     cmd: node _acceptance/nang-kit-3-3-0/rang/doi-chung.mjs
-    long_running: 10
+    long_running: 30
     layer: backend-effect
     expected: "exit 0; in «doi-chung: merge-base <sha> --recheck-all — lớp chép của nhánh chính và kit v3.3.0 cùng 0 VIOLATION, cùng <n> hồ sơ OK» với n ≥ 369 và «doi-chung: HEAD <sha> --recheck-all lớp chép của HEAD — <m> hồ sơ OK (đủ <n> của nền), VIOLATION ngoài vòng 0, của vòng <k>»; nhật ký ở .acceptance-runs/nang-kit-3-3-0/doi-chung/. Chiều đỏ của hàm so: ca «AC-5 «hàm so đối chứng»» của E5b."
     paths: [scripts/pre-merge-check.sh, scripts/recheck-evidence.cjs, lib/**, _acceptance/**]
@@ -80,7 +80,7 @@ evals:
     criterion: AC-5
     executor: script
     cmd: node _acceptance/nang-kit-3-3-0/rang/luoi-pr.mjs
-    long_running: 5
+    long_running: 20
     layer: backend-effect
     expected: "exit 0; chạy bash scripts/pre-merge-check.sh . --base <merge-base> trên HEAD như bước của acceptance.yml, nhật ký ở .acceptance-runs/nang-kit-3-3-0/luoi-pr.log; in «luoi-pr: HEAD <sha> base <sha> — mã <m>, VIOLATION khác vòng 0, của vòng <k>»; hàm xét dùng chung với ca chiều đỏ của E5b."
     paths: [scripts/pre-merge-check.sh, scripts/recheck-evidence.cjs, lib/**, .claude/settings.json, .github/**, _acceptance/**]
