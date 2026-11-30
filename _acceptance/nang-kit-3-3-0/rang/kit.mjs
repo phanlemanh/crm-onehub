@@ -14,7 +14,7 @@ export const KHO_KIT_URL = "https://github.com/phanlemanh/delivery-loop";
 export const LOI = "plugins/acceptance-gate";
 export const NHANH_CHINH = "origin/onehub";
 export const NEN = "074c10a18f12b90dd492834ffc4ac609767d3d6e";
-export const MOC_VONG = "074c10a18f12b90dd492834ffc4ac609767d3d6e";
+export const MOC_VONG = "21a04718d36102d7dcd2eb410d8803a6353884b6";
 
 export function git(cwd, ...a) {
 	return execFileSync("git", ["-C", cwd, ...a], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 256 * 1024 * 1024 });
