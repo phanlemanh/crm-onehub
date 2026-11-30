@@ -5,7 +5,7 @@ slug: nang-kit-3-3-0
 owner: phanlemanh@gmail.com
 risk_tier: T2
 surfaces: [ci, config]
-status: implemented
+status: machine-cleared
 approved_by: Phan Le Manh
 approved_at: 2026-11-30
 design_doc: docs/superpowers/specs/2026-11-30-nang-kit-3-3-0-design.md
@@ -96,3 +96,6 @@ và 3.2.0 trong `CHANGELOG.md` của kit ở thẻ `v3.3.0` · thiết kế `doc
   giữa một lượt chấm.
 - Phiên làm vòng nạp skill `feature-loop` 3.1.1; bộ giải gói chọn `acceptance-gate` 3.3.0 có sẵn trong cache — lệnh kit
   của vòng chạy bản ấy. Sau khi gộp, chủ kho cập nhật sáu gói theo dự án rồi mở phiên mới.
+- Ngoài-1 (máy định tuyến 2026-11-30, đề xuất S4 known-limits): Nếu bộ đọc trạng thái làn gặp một lỗi không phải hết giờ, phép so thẻ vẫn báo đạt dù phần thẻ phụ thuộc bộ đọc đó chưa được so thật. Sản phẩm của người dùng không bị ảnh hưởng, chỉ có phép kiểm nội bộ của đợt nâng kit kém chặt hơn. — `_acceptance/nang-kit-3-3-0/rang/the-ky.mjs`
+- Ngoài-2 (máy định tuyến 2026-11-30, đề xuất S4 known-limits): Bài kiểm của phép so thẻ mới chỉ thử trường hợp lỗi đọc trạng thái ở kit cũ, chưa thử riêng ở kit mới. Nếu sau này ai đó sửa nhầm phần kiểm kit mới, bài kiểm vẫn xanh và không báo. — `_acceptance/nang-kit-3-3-0/thu/nang-kit.test.mjs`
+- Ngoài-3 (máy định tuyến 2026-11-30, đề xuất S4 known-limits): Khi phép kiểm lưới PR báo lỗi vì lưới chạy chưa xong hoặc thiếu luật, dòng tóm tắt vẫn ghi là có hồ sơ khác vòng bị vi phạm. Người đọc có thể đi tìm một hồ sơ không hề có, nhưng kết quả đạt hay đỏ vẫn đúng. — `_acceptance/nang-kit-3-3-0/rang/luoi-pr.mjs`
