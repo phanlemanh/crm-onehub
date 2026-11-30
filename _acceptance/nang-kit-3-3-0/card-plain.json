@@ -1,0 +1,30 @@
+{
+  "feature_plain": "Kho crm chuyển sang bộ kit nghiệm thu bản 3.3.0, cùng thẻ với các kho khác; sản phẩm không đổi gì với người dùng.",
+  "will_do": [
+    {"id": "AC-1", "p": "Sẽ cho phiên làm việc mở trong kho kéo kit bản 3.3.0 — chỉ đổi đúng một dòng phiên bản trong cấu hình phiên (`.claude/settings.json`)."},
+    {"id": "AC-2", "p": "Sẽ chứng thẻ 3.3.0 là bản thật: trỏ đúng commit, sáu gói mang đúng số bản, và lệnh kiểm bản cài của chính kit báo đạt hết."},
+    {"id": "AC-3", "p": "Sẽ cho luồng gom tín hiệu trên CI kéo kit 3.3.0 và cài được thật trong một cấu hình tạm — chỉ đổi một dòng (`tin-hieu-gom.yml`)."},
+    {"id": "AC-4", "p": "Sẽ chép lại ba tệp luật CI cho khớp từng byte bản 3.3.0; 36 tệp chép còn lại đã khớp sẵn."},
+    {"id": "AC-5", "p": "Sẽ chứng luật kiểm trước khi gộp của bản mới không chặn oan hồ sơ đã ký nào, cả khi xét toàn kho lẫn khi xét một PR."},
+    {"id": "AC-6", "p": "Sẽ chứng thẻ ký của 369 hồ sơ đã ký trông y như cũ dưới kit mới, trừ đúng một hồ sơ ngoại lệ có hai dòng được ghim nguyên văn (Hỏi-8)."},
+    {"id": "AC-7", "p": "Sẽ chứng PR chỉ chạm đúng danh sách tệp viết trước, và không tệp đang dùng nào còn nhắc bản 3.1.1."}
+  ],
+  "wont_do": [
+    {"id": "OOS-1", "p": "Sẽ KHÔNG bật khoá mới nào của kit trong PR này — dòng nào anh nói «bật» thành một PR riêng."},
+    {"id": "OOS-2", "p": "Sẽ KHÔNG sửa hồ sơ của vòng nâng kit trước; các phép đo viết cứng 3.1.1 của nó đỏ sau gộp là giới hạn anh đã nhận."},
+    {"id": "OOS-3", "p": "Sẽ KHÔNG cài hay cập nhật plugin trên máy; lệnh cập nhật sáu gói in sẵn trong mô tả PR để anh chạy sau khi gộp."},
+    {"id": "OOS-4", "p": "Sẽ KHÔNG ghim lại hồ sơ đã ký hàng loạt — chỉ hồ sơ nào chặn chính PR này."},
+    {"id": "OOS-5", "p": "Sẽ KHÔNG sửa kho kit; lệch của kit ghi vào báo cáo cho phiên giữ đợt."}
+  ],
+  "scope_plain": "Năm việc để ngoài vòng này:",
+  "coverage_plain": [
+    {"i": 0, "p": "Không chạy lưới quét độ phủ: vòng chỉ có một trục là các chỗ kho ghim số bản kit, và bảy tiêu chí phủ từng chỗ — phiên (AC-1), thẻ kit (AC-2), CI gom tín hiệu (AC-3), luật CI chép (AC-4), lưới trước gộp (AC-5), thẻ hồ sơ đã ký (AC-6), danh sách tệp và chữ 3.1.1 còn sót (AC-7)."}
+  ],
+  "gap_probe_plain": [
+    {"i": 0, "p": "Lý do bỏ quét độ phủ ban đầu trích lời của vòng trước, không phải của vòng này — đã thay bằng lý do riêng: chỉ có một trục, và tiêu chí AC-7 đo trục ấy."},
+    {"i": 1, "p": "Bảng hồ sơ ngoại lệ của AC-6 có thể để máy tự ghim sau khi thấy thẻ khác, kể cả dòng đổi phán quyết — đã cấm dòng ghim mang phán quyết, và hồ sơ ngoại lệ đưa lên thẻ thành một câu hỏi cho anh (Hỏi-8)."},
+    {"i": 2, "p": "Lý do chép ba tệp luật CI trong cùng PR chưa loại lối tách PR riêng — đã ghi lại: tách PR thì kho chạy hai bản luật giữa hai lần gộp, cùng lối vòng trước đã loại."},
+    {"i": 3, "p": "Phép tìm chữ cũ chỉ bắt «v3.1.1», sót chỗ ghi số trần «3.1.1» — đã mở rộng, kèm danh sách miễn viết trước."},
+    {"i": 4, "p": "Phép đo luồng CI chỉ thử trên cache dựng tay, chưa đi đúng ba bước cài của CI — đã thêm phép đo cài thật trong cấu hình Claude tạm."}
+  ]
+}

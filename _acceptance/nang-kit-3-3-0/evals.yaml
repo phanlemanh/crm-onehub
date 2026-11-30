@@ -1,0 +1,124 @@
+schema_version: 1
+feature_slug: nang-kit-3-3-0
+evals:
+  - id: E1
+    criterion: AC-1
+    executor: script
+    cmd: node --test _acceptance/nang-kit-3-3-0/thu/nang-kit.test.mjs
+    layer: backend-effect
+    expected: "exit 0; mọi ca ok, không «# SKIP»/«# TODO». «AC-1 «settings chỉ đổi ref chợ sang v3.3.0»: vật thật xanh, bốn bản phá đỏ» — bản merge-base → «ref của chợ delivery-loop phải là v3.3.0 (thấy v3.1.1)»; thêm một quyền → «settings đổi ngoài ref chợ: permissions»; tắt knowledge@delivery-loop → «settings đổi ngoài ref chợ: enabledPlugins»; đảo thứ tự khoá → «settings đổi thứ tự khoá». «AC-1 «chợ của thẻ mang tên delivery-loop và đủ sáu plugin đang bật»» — đọc .claude-plugin/marketplace.json tại commit thẻ; bỏ roadmap → «chợ của thẻ không có plugin roadmap»."
+    paths: [.claude/settings.json, _acceptance/nang-kit-3-3-0/thu/**, _acceptance/nang-kit-3-3-0/rang/**]
+    evidence_required: [run_id, exit_code, verifier, verified_at, output]
+
+  - id: E2
+    criterion: AC-2
+    executor: script
+    cmd: node --test _acceptance/nang-kit-3-3-0/thu/nang-kit.test.mjs
+    layer: backend-effect
+    expected: "exit 0; hai ca ok. «AC-2 «thẻ v3.3.0 bóc tới c3db0a5c, không phải đối tượng thẻ; sáu plugin đúng bản»» — rev-parse v3.3.0^{commit} bằng c3db0a5c48cdd3f610dc72f0a33269c3d0f66e39, rev-parse v3.3.0 khác; plugin.json ở commit ấy: năm gói 3.3.0, diagram-design 3.0.0; đối chứng ở v3.1.1: acceptance-gate 3.1.1, bảng bản lệch. «AC-2 «hàm xét kiem-ban-cai»» — dòng «[kiem-ban-cai] TỔNG KẾT: ĐẠT 8/8 — v3.3.0 (c3db0a5c) …» với mã 0 xanh; mã 1 → «kiem-ban-cai thoát 1»; 7/8 → «kiem-ban-cai đạt 7/8»; 0/0 → «kiem-ban-cai đạt 0 mục»; commit 1193bc22 → «dòng tổng kết không mang commit c3db0a5c: …»; dòng thiếu tiền tố → «dòng cuối không phải [kiem-ban-cai] TỔNG KẾT: ĐẠT n/n: …»."
+    paths: [_acceptance/nang-kit-3-3-0/thu/**, _acceptance/nang-kit-3-3-0/rang/**]
+    evidence_required: [run_id, exit_code, verifier, verified_at, output]
+
+  - id: E2b
+    criterion: AC-2
+    executor: script
+    cmd: node _acceptance/nang-kit-3-3-0/rang/ban-cai.mjs
+    long_running: 10
+    layer: backend-effect
+    expected: "exit 0; in «ban-cai: kiem-ban-cai.mjs của v3.3.0 --ref v3.3.0 thoát 0: [kiem-ban-cai] TỔNG KẾT: ĐẠT 8/8 — v3.3.0 (c3db0a5c) cài đúng tag» (đo 30/11: 8 mục, 6 gói, 649 tệp khớp); nhật ký ở .acceptance-runs/nang-kit-3-3-0/ban-cai.log. Chiều đỏ của hàm xét: ca «AC-2 «hàm xét kiem-ban-cai»» của E2."
+    paths: [_acceptance/nang-kit-3-3-0/rang/**]
+    evidence_required: [run_id, exit_code, verifier, verified_at, output]
+
+  - id: E3
+    criterion: AC-3
+    executor: script
+    cmd: node --test _acceptance/nang-kit-3-3-0/thu/nang-kit.test.mjs
+    layer: backend-effect
+    expected: "exit 0; hai ca ok. «AC-3 «tin-hieu-gom.yml kéo thẻ v3.3.0, phần còn lại bằng nhánh chính»: vật thật xanh, ba bản phá đỏ» — bản merge-base → «KIT_REF phải đúng một dòng v3.3.0 (thấy v3.1.1)»; thêm dòng KIT_REF thứ hai → «KIT_REF phải đúng một dòng v3.3.0 (thấy v3.3.0,v3.3.0)»; đổi một dòng khác → «tin-hieu-gom.yml đổi ngoài dòng KIT_REF». «AC-3 «bộ giải kit của phiên gom và của kiểm chéo đêm ra bản 3.3.0; skill của phiên gom có ở thẻ»» — scripts/resolve-plugin.mjs với đúng GOM.kit.giai trên cache dựng từ commit thẻ ra delivery-loop/acceptance-gate/3.3.0; với KIEM_CHEO.goiDieuPhoi ra delivery-loop/dispatch/3.3.0; đối chứng: cache rỗng thoát 1, stderr «no usable install of \"acceptance-gate\"»; GOM.moHinh.skill là signal-intake, scope-slice và cả hai có SKILL.md ở thẻ; đối chứng: skill không có tên → false. Kèm ca «AC-3 «hàm xét cài thật»» (chiều đỏ của E3b) — buocCai đọc từ tin-hieu-gom.yml của HEAD đủ ba bước, gói acceptance-gate@delivery-loop."
+    paths: [.github/**, scripts/tin-hieu/**, scripts/kiem-cheo/**, scripts/resolve-plugin.mjs, _acceptance/nang-kit-3-3-0/thu/**, _acceptance/nang-kit-3-3-0/rang/**]
+    evidence_required: [run_id, exit_code, verifier, verified_at, output]
+
+  - id: E3b
+    criterion: AC-3
+    executor: script
+    cmd: node _acceptance/nang-kit-3-3-0/rang/cai-that.mjs
+    long_running: 5
+    layer: backend-effect
+    expected: "exit 0; đi đúng ba bước của tin-hieu-gom.yml ở HEAD — git clone --depth 1 --branch <KIT_REF> bản kéo kit, claude plugin marketplace add, claude plugin install acceptance-gate@delivery-loop — trong một CLAUDE_CONFIG_DIR tạm (không chạm ~/.claude), rồi chạy scripts/resolve-plugin.mjs với đúng GOM.kit.giai trên cache của cấu hình ấy; in «cai-that: clone v3.3.0 theo KIT_REF, marketplace add, plugin install acceptance-gate@delivery-loop trong cấu hình cách ly; bộ giải của phiên gom ra <cấu hình>/plugins/cache/delivery-loop/acceptance-gate/3.3.0»; kết quả ở .acceptance-runs/nang-kit-3-3-0/cai-that.json. Chiều đỏ của hàm xét: ca «AC-3 «hàm xét cài thật»» của E3 — KIT_REF v3.1.1 → «KIT_REF của tin-hieu-gom.yml là v3.1.1, cần v3.3.0»; bỏ dòng marketplace add → «tin-hieu-gom.yml không còn ba bước …»; install thoát 1 → «cai thoát 1: …»; bộ giải ra chỗ khác → «bộ giải ra …, cần …»."
+    paths: [.github/workflows/tin-hieu-gom.yml, scripts/tin-hieu/**, scripts/resolve-plugin.mjs, _acceptance/nang-kit-3-3-0/rang/**]
+    evidence_required: [run_id, exit_code, verifier, verified_at, output]
+
+  - id: E4
+    criterion: AC-4
+    executor: script
+    cmd: node --test _acceptance/nang-kit-3-3-0/thu/nang-kit.test.mjs
+    layer: backend-effect
+    expected: "exit 0; ba ca ok. «AC-4 «lớp CI chép khớp từng byte bản v3.3.0; ba tệp khớp nhờ PR này»: vật thật xanh, hai bản phá đỏ» — danh sách rút từ INIT-CI-COPY-LIST của commit thẻ có đúng 39 đích, kiemLopChep ra rỗng; ở merge-base đúng ba đích lệch: lib/evidence-core.cjs, lib/out-of-contract.cjs, lib/workspace-record.cjs; bản phá lấy lại lib/evidence-core.cjs của merge-base → «lệch bản v3.3.0: lib/evidence-core.cjs»; bản phá xoá lib/workspace-record.cjs → «thiếu: lib/workspace-record.cjs». «AC-4 «resolve-plugin.mjs khớp bản feature-loop v3.3.0»». «AC-4 «t1_skip_globs liệt đủ 39 đích»» — bỏ lib/out-of-contract.cjs → «t1_skip_globs thiếu: lib/out-of-contract.cjs»."
+    paths: [scripts/**, lib/**, skills/**, _acceptance/config.yaml, _acceptance/nang-kit-3-3-0/thu/**, _acceptance/nang-kit-3-3-0/rang/**]
+    evidence_required: [run_id, exit_code, verifier, verified_at, output]
+
+  - id: E5
+    criterion: AC-5
+    executor: script
+    cmd: node _acceptance/nang-kit-3-3-0/rang/doi-chung.mjs
+    long_running: 10
+    layer: backend-effect
+    expected: "exit 0; in «doi-chung: merge-base <sha> --recheck-all — lớp chép của nhánh chính và kit v3.3.0 cùng 0 VIOLATION, cùng <n> hồ sơ OK» với n ≥ 369 và «doi-chung: HEAD <sha> --recheck-all lớp chép của HEAD — <m> hồ sơ OK (đủ <n> của nền), VIOLATION ngoài vòng 0, của vòng <k>»; nhật ký ở .acceptance-runs/nang-kit-3-3-0/doi-chung/. Chiều đỏ của hàm so: ca «AC-5 «hàm so đối chứng»» của E5b."
+    paths: [scripts/pre-merge-check.sh, scripts/recheck-evidence.cjs, lib/**, _acceptance/**]
+    evidence_required: [run_id, exit_code, verifier, verified_at, output]
+
+  - id: E5b
+    criterion: AC-5
+    executor: script
+    cmd: node --test _acceptance/nang-kit-3-3-0/thu/nang-kit.test.mjs
+    layer: backend-effect
+    expected: "exit 0; hai ca ok. «AC-5 «hàm so đối chứng»» trên văn bản tổng hợp: cùng tập OK xanh; «tập OK của hai lớp chép trên merge-base lệch», «merge-base có VIOLATION», «lớp chép nhánh chính: lưới không chạy đủ luật», «hồ sơ thôi OK trên HEAD: b», «VIOLATION ngoài vòng trên HEAD: 1». «AC-5 «lưới chế độ PR chỉ báo hồ sơ của vòng»» — VIOLATION [nang-kit-3-3-0] không làm đỏ; VIOLATION [nang-kit-3-1-1] → «lưới PR báo hồ sơ khác vòng: nang-kit-3-1-1»; VIOLATION [PR] → «lưới PR báo hồ sơ khác vòng: PR»."
+    paths: [_acceptance/nang-kit-3-3-0/rang/**, _acceptance/nang-kit-3-3-0/thu/**]
+    evidence_required: [run_id, exit_code, verifier, verified_at, output]
+
+  - id: E5c
+    criterion: AC-5
+    executor: script
+    cmd: node _acceptance/nang-kit-3-3-0/rang/luoi-pr.mjs
+    long_running: 5
+    layer: backend-effect
+    expected: "exit 0; chạy bash scripts/pre-merge-check.sh . --base <merge-base> trên HEAD như bước của acceptance.yml, nhật ký ở .acceptance-runs/nang-kit-3-3-0/luoi-pr.log; in «luoi-pr: HEAD <sha> base <sha> — mã <m>, VIOLATION khác vòng 0, của vòng <k>»; hàm xét dùng chung với ca chiều đỏ của E5b."
+    paths: [scripts/pre-merge-check.sh, scripts/recheck-evidence.cjs, lib/**, .claude/settings.json, .github/**, _acceptance/**]
+    evidence_required: [run_id, exit_code, verifier, verified_at, output]
+
+  - id: E6
+    criterion: AC-6
+    executor: script
+    cmd: node _acceptance/nang-kit-3-3-0/rang/the-ky.mjs
+    long_running: 90
+    layer: backend-effect
+    expected: "exit 0; in «the-ky: <k> hồ sơ signed-off hay machine-cleared ở 074c10a1; thẻ của kit v3.1.1 và v3.3.0 giống từng byte ở <k-x>; <x> hồ sơ ngoại lệ chỉ khác ở các dòng đã ghim» với k = số hồ sơ ở hai trạng thái ấy đếm bằng git ls-tree + git show trên cây cố định 074c10a18 và x = số mục của NGOAI_LE trong rang/the-ky.mjs; thẻ khác nhau lưu ở .acceptance-runs/nang-kit-3-3-0/the-ky/. Chiều đỏ của hàm xét: ba ca AC-6 của E6b."
+    paths: [_acceptance/nang-kit-3-3-0/rang/**]
+    evidence_required: [run_id, exit_code, verifier, verified_at, output]
+
+  - id: E6b
+    criterion: AC-6
+    executor: script
+    cmd: node --test _acceptance/nang-kit-3-3-0/thu/nang-kit.test.mjs
+    layer: backend-effect
+    expected: "exit 0; ba ca ok. «AC-6 «tập hồ sơ đã ký đếm bằng git trên cây cố định»» — hơn 300 hồ sơ, gồm nang-kit-3-1-1, không gồm thuoc-cua-lat-3a-co-rang (approved); mọi khoá của NGOAI_LE ở trạng thái đã ký. «AC-6 «hàm xét thẻ»» — giống từng byte xanh; «thẻ của x khác giữa hai kit»; ngoại lệ ghim đúng xanh; «hồ sơ ngoại lệ x nay giống từng byte — bảng ngoại lệ lệch»; đổi thêm một dòng hay đổi số trong dòng ghim → «x khác ngoài các dòng đã ghim»; «dựng 1 thẻ, cần 2»; «thẻ của x không dựng được bằng kit v3.3.0 (thoát 1)»; «hồ sơ ngoại lệ z không ở trạng thái đã ký trên 074c10a1». «AC-6 «dòng ghim chạm phán quyết là đỏ»» — ngoại lệ ghim dòng mang PASS/REJECT/BLOCKED/PENDING-JUDGMENT/UNCERTAIN/FAIL → «x: dòng ghim chạm phán quyết: …»; dòng đếm phép kiểm không bị coi là phán quyết; mọi mục của NGOAI_LE không chạm phán quyết. «AC-6 «ghim nguyên văn»» — dòng ghim lệch một khoảng trắng hay một dấu → không khớp."
+    paths: [_acceptance/nang-kit-3-3-0/rang/**, _acceptance/nang-kit-3-3-0/thu/**]
+    evidence_required: [run_id, exit_code, verifier, verified_at, output]
+
+  - id: E7
+    criterion: AC-7
+    executor: script
+    cmd: node --test _acceptance/nang-kit-3-3-0/thu/nang-kit.test.mjs
+    layer: backend-effect
+    expected: "exit 0; ba ca ok. «AC-7 «diff từ nhánh chính chỉ chạm tệp viết trước»» — mọi tệp của git diff merge-base...HEAD khớp TEP_VIET_TRUOC của rang/luat.mjs hay nằm trong _acceptance/nang-kit-3-3-0/; bản cấy packages/core/src/agreements.ts và _acceptance/nang-kit-3-1-1/evals.yaml → đúng hai dòng «tệp ngoài danh sách: …». «AC-7 «không tệp sống nào còn chữ v3.1.1»» — git grep -l v3.1.1 trừ sổ kể lại ra rỗng; danh sách có _acceptance/nang-kit-3-1-1/contract.md và hợp đồng này (đối chứng: bộ lọc thấy chữ); bản cấy vào tin-hieu-gom.yml và CLAUDE.md → đúng hai dòng «tệp sống còn v3.1.1: …»; trên merge-base bộ lọc ra .claude/settings.json và .github/workflows/tin-hieu-gom.yml. «AC-7 «không tệp sống nào còn số 3.1.1 không chữ v ngoài danh sách miễn»» — git grep -n -E với mẫu số 3.1.1 có hay không chữ v, trừ sổ kể lại và MIEN_SO_TRAN viết trước trong rang/luat.mjs (phụ thuộc npm trong bun.lock và packages/ui/package.json, dòng chú thích # của _acceptance/config.yaml), ra rỗng; đối chứng: bun.lock có dòng được miễn; cấy «delivery-loop version: 3.1.1» vào docs/setup.md và một chuỗi 3.1.1-kit vào bun.lock → đúng hai dòng «tệp sống còn 3.1.1: <tệp>:<dòng>»; trên merge-base ra .claude/settings.json và .github/workflows/tin-hieu-gom.yml."
+    paths: ["**"]
+    evidence_required: [run_id, exit_code, verifier, verified_at, output]
+
+  - id: E7b
+    criterion: AC-7
+    executor: script
+    cmd: node scripts/product-map.mjs --root . --check
+    layer: backend-effect
+    expected: "exit 0; in «PRODUCT-MAP.md khớp hồ sơ xưởng.» và «LO-TRINH.html khớp tệp ý định và hồ sơ.»"
+    paths: [PRODUCT-MAP.md, LO-TRINH.html, docs/plan/**, scripts/**, lib/**, _acceptance/**]
+    evidence_required: [run_id, exit_code, verifier, verified_at, output]
