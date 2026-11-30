@@ -94,7 +94,7 @@ export function kiemTenSong(tepCoChu) {
 	return tepCoChu.filter((t) => !laSoKeLai(t)).map((t) => `tệp sống còn ${THE_CU}: ${t}`);
 }
 
-const PHU_THUOC_NPM = /@[\w./-]+@\^?3\.1\.1\b|"\^?3\.1\.1"/;
+const PHU_THUOC_NPM = /"(?:@[\w.-]+\/)?[\w.-]+@\^?3\.1\.1"|"\^?3\.1\.1"/;
 export const MIEN_SO_TRAN = [
 	{ tep: "bun.lock", dong: PHU_THUOC_NPM },
 	{ tep: "packages/ui/package.json", dong: PHU_THUOC_NPM },
