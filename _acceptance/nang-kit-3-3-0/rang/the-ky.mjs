@@ -1,12 +1,14 @@
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { cpus } from "node:os";
+import { cpus, setPriority } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { GOC, LOI, SLUG, THE, THE_CU, THE_CU_SHA, git, giaiNenKit, thuMucTam } from "./kit.mjs";
 
 export const CAY_CO_DINH = "074c10a18f12b90dd492834ffc4ac609767d3d6e";
 export const TRANG_THAI_KY = ["signed-off", "machine-cleared"];
+export const QUET_HET_HAN = /bộ quét hết hạn sau/;
+const LAN_DUNG_LAI = 2;
 export const NGOAI_LE = {
 	"hoi-dap-okr": {
 		doi: [["7/17 phép kiểm máy đạt · 10 CHƯA đạt — xem lại trước khi ký.", "17/17 phép kiểm máy đều đạt · bằng chứng đủ, không lỗi."]],
@@ -70,6 +72,7 @@ export function xetThe(the, muon, ngoaiLe = NGOAI_LE) {
 		const t = the.get(s);
 		if (!t) return { loi: `thiếu thẻ của ${s}` };
 		for (const [ten, r] of [[THE_CU, t.cu], [THE, t.moi]]) if (r.ma !== 0 || !r.html) return { loi: `thẻ của ${s} không dựng được bằng kit ${ten} (thoát ${r.ma})` };
+		for (const [ten, r] of [[THE_CU, t.cu], [THE, t.moi]]) if (QUET_HET_HAN.test(r.html)) return { loi: `thẻ của ${s} dựng bằng kit ${ten} có cờ bộ quét hết hạn — máy quá tải, dựng lại` };
 		if (t.cu.html === t.moi.html) {
 			if (ngoaiLe[s]) return { loi: `hồ sơ ngoại lệ ${s} nay giống từng byte — bảng ngoại lệ lệch` };
 			continue;
@@ -86,6 +89,9 @@ export function xetThe(the, muon, ngoaiLe = NGOAI_LE) {
 function dung(goi, cay, s) {
 	return new Promise((xong) => {
 		const p = spawn(process.execPath, [join(goi, "scripts", "gate-card.js"), "--root", cay, "--slug", s, "--gate", "2"], { cwd: cay });
+		try {
+			setPriority(p.pid, 10);
+		} catch {}
 		const ra = [];
 		p.stdout.on("data", (d) => ra.push(d));
 		p.stderr.on("data", () => {});
@@ -111,6 +117,10 @@ export async function dungThe(sha = CAY_CO_DINH, songSong = Math.max(2, Math.min
 				}
 			}),
 		);
+		for (let lan = 0; lan < LAN_DUNG_LAI; lan++) {
+			const lai = viec.filter(([s, ben]) => QUET_HET_HAN.test(the.get(s)[ben]?.html ?? ""));
+			for (const [s, ben, goi] of lai) the.get(s)[ben] = await dung(goi, cay, s);
+		}
 		return { the, muon };
 	} finally {
 		git(GOC, "worktree", "remove", "--force", cay);

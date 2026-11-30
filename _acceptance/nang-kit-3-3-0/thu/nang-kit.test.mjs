@@ -270,6 +270,11 @@ describe("AC-6", () => {
 		const loi = new Map([["x", { cu: r(a), moi: { ma: 1, html: "" } }], ["y", { cu: r(a), moi: r(a) }]]);
 		assert.equal(xetThe(loi, ["x", "y"], {}).loi, `thẻ của x không dựng được bằng kit ${THE} (thoát 1)`);
 		assert.equal(xetThe(giong, ["x", "y"], { z: { doi: [] } }).loi, `hồ sơ ngoại lệ z không ở trạng thái đã ký trên ${CAY_CO_DINH.slice(0, 8)}`);
+		const quet = html(["Tiêu đề", "⚠ Chưa đọc được trạng thái làn V (bộ quét hết hạn sau 58,65 giây) — thẻ đang trình theo lối cũ", "Chân"]);
+		const tai = new Map([["x", { cu: r(quet), moi: r(a) }], ["y", { cu: r(a), moi: r(a) }]]);
+		assert.equal(xetThe(tai, ["x", "y"], {}).loi, `thẻ của x dựng bằng kit ${THE_CU} có cờ bộ quét hết hạn — máy quá tải, dựng lại`);
+		const taiMoi = new Map([["x", { cu: r(quet), moi: r(quet) }], ["y", { cu: r(a), moi: r(a) }]]);
+		assert.equal(xetThe(taiMoi, ["x", "y"], {}).loi, `thẻ của x dựng bằng kit ${THE_CU} có cờ bộ quét hết hạn — máy quá tải, dựng lại`);
 	});
 
 	test("AC-6 «dòng ghim chạm phán quyết là đỏ»", () => {
